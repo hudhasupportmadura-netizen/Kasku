@@ -36,39 +36,51 @@
 <body class="min-h-screen flex flex-col items-center bg-[#f3f6fb] text-slate-900">
   <!-- Bingkai utama 1 kolom, nyaman untuk layar HP -->
   <div class="w-full max-w-md min-h-screen flex flex-col bg-[#f3f6fb] relative pb-24">
-    <!-- Header atas -->
-    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/80 px-4 py-3 flex items-center justify-between">
-      <div class="min-w-0">
-        <div class="flex items-center gap-2">
-          <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-600 text-white text-sm font-bold">K</span>
-          <h1 class="text-base font-bold text-slate-900 truncate">KasKu</h1>
+    <!-- Header atas + switcher profil lokal -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/80 px-4 py-3 space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-600 text-white text-sm font-bold">K</span>
+            <h1 class="text-base font-bold text-slate-900 truncate">KasKu</h1>
+          </div>
+          <p class="text-xs text-slate-500 truncate mt-0.5">Gajian tgl 24 • BCA Utama &amp; blu</p>
         </div>
-        <p class="text-xs text-slate-500 truncate mt-0.5">Gajian tgl 24 • BCA Utama &amp; blu</p>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            id="btn-gajian"
+            type="button"
+            class="px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold active:scale-95 transition"
+          >
+            Siklus +1
+          </button>
+          <button
+            id="btn-settings"
+            type="button"
+            aria-label="Pengaturan data"
+            class="p-2 rounded-xl bg-slate-100 text-slate-700 border border-slate-200 active:scale-95 transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </button>
+        </div>
       </div>
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button
-          id="btn-gajian"
-          type="button"
-          class="px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold active:scale-95 transition"
-        >
-          Siklus +1
+
+      <!-- Switcher Profil Lokal: Nasrul & Inas -->
+      <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-2xl">
+        <button type="button" data-profile="nasrul" class="profile-btn py-1.5 rounded-xl text-xs font-bold transition">
+          Nasrul
         </button>
-        <button
-          id="btn-settings"
-          type="button"
-          aria-label="Pengaturan data"
-          class="p-2 rounded-xl bg-slate-100 text-slate-700 border border-slate-200 active:scale-95 transition"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-          </svg>
+        <button type="button" data-profile="inas" class="profile-btn py-1.5 rounded-xl text-xs font-bold transition">
+          Inas
         </button>
       </div>
     </header>
 
     <!-- Notifikasi singkat -->
-    <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm rounded-2xl bg-slate-900 text-white px-4 py-3 text-xs font-medium shadow-lg"></div>
+    <div id="toast" class="hidden fixed top-24 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm rounded-2xl bg-slate-900 text-white px-4 py-3 text-xs font-medium shadow-lg"></div>
 
     <!-- Konten utama -->
     <main id="main-content" class="flex-1 px-4 pt-4 space-y-4 w-full"></main>
@@ -114,7 +126,7 @@
       <div class="flex items-center justify-between">
         <div>
           <h2 class="text-base font-bold text-slate-900">+ Catat Pengeluaran / Transfer</h2>
-          <p class="text-xs text-slate-500">Pilih kategori, sumber rekening, lalu isi nominal</p>
+          <p id="catat-profile-subtitle" class="text-xs text-slate-500">Profil aktif: Nasrul</p>
         </div>
         <button id="close-catat" type="button" class="p-2 rounded-full bg-slate-100 text-slate-600 text-sm font-bold">✕</button>
       </div>
@@ -125,27 +137,33 @@
       </div>
 
       <div>
-        <label for="input-kategori" class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label>
+        <label for="input-kategori" class="block text-xs font-semibold text-slate-600 mb-1">Kategori / Pos</label>
         <select id="input-kategori" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
       </div>
 
       <div>
-        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Sumber rekening</label>
+        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Sumber / rekening</label>
         <div class="grid grid-cols-3 gap-2" id="source-buttons">
           <button type="button" data-source="BCA Utama" class="source-btn py-2.5 px-2 rounded-xl border text-xs font-semibold bg-blue-600 text-white border-blue-600">BCA Utama</button>
-          <button type="button" data-source="blu - Tak Terduga" class="source-btn py-2.5 px-2 rounded-xl border text-xs font-semibold bg-white text-slate-700 border-slate-300">blu - Tak Terduga</button>
-          <button type="button" data-source="blu - Tabungan Inti" class="source-btn py-2.5 px-2 rounded-xl border text-xs font-semibold bg-white text-slate-700 border-slate-300">blu - Tabungan</button>
+          <button type="button" data-source="blu - Biaya Tak Terduga" class="source-btn py-2.5 px-2 rounded-xl border text-xs font-semibold bg-white text-slate-700 border-slate-300">blu • Tak Terduga</button>
+          <button type="button" data-source="blu - Tabungan Inti" class="source-btn py-2.5 px-2 rounded-xl border text-xs font-semibold bg-white text-slate-700 border-slate-300">blu • Tabungan</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label for="input-nominal" class="block text-xs font-semibold text-slate-600 mb-1">Nominal (Rp)</label>
+          <input id="input-nominal" type="number" inputmode="numeric" placeholder="50000" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-base font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div>
+          <label for="input-tanggal" class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label>
+          <input id="input-tanggal" type="date" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
       </div>
 
       <div>
-        <label for="input-nominal" class="block text-xs font-semibold text-slate-600 mb-1">Nominal (Rp)</label>
-        <input id="input-nominal" type="number" inputmode="numeric" placeholder="Contoh: 50000" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-lg font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-      </div>
-
-      <div>
-        <label for="input-catatan" class="block text-xs font-semibold text-slate-600 mb-1">Catatan (opsional)</label>
-        <input id="input-catatan" type="text" placeholder="Contoh: Ganti oli motor atau makan siang" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <label for="input-catatan" class="block text-xs font-semibold text-slate-600 mb-1">Keterangan (opsional)</label>
+        <input id="input-catatan" type="text" placeholder="Contoh: Ganti oli motor atau belanja sayur" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
       </div>
 
       <button id="submit-catat" type="button" class="w-full py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-md active:scale-[0.99] transition">
@@ -154,26 +172,93 @@
     </div>
   </div>
 
-  <!-- Modal Pengaturan & JSON -->
-  <div id="modal-settings" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-end justify-center">
-    <div class="w-full max-w-md bg-white rounded-t-3xl p-5 shadow-2xl space-y-3">
+  <!-- Modal Kelola Pos (Dinamis per profil) -->
+  <div id="modal-pos" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-end justify-center">
+    <div class="w-full max-w-md bg-white rounded-t-3xl p-5 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h2 class="text-base font-bold text-slate-900">Pengaturan &amp; JSON</h2>
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Kelola Pos / Kategori</h2>
+          <p id="pos-profile-subtitle" class="text-xs text-slate-500">Profil: Nasrul</p>
+        </div>
+        <button id="close-pos" type="button" class="p-2 rounded-full bg-slate-100 text-slate-600 text-sm font-bold">✕</button>
+      </div>
+
+      <!-- Form tambah / edit pos -->
+      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span id="pos-form-title" class="text-xs font-bold text-slate-800 uppercase tracking-wide">Tambah Pos Baru</span>
+          <button id="pos-cancel-edit" type="button" class="hidden text-xs font-semibold text-blue-600">Batal edit</button>
+        </div>
+        <input id="pos-edit-id" type="hidden" />
+        <div>
+          <label for="pos-name" class="block text-[11px] font-semibold text-slate-600 mb-1">Nama pos</label>
+          <input id="pos-name" type="text" placeholder="Contoh: Skincare / Kebutuhan Anak" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="pos-group" class="block text-[11px] font-semibold text-slate-600 mb-1">Kelompok</label>
+            <select id="pos-group" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-slate-900">
+              <option value="Kewajiban">Kewajiban</option>
+              <option value="Operasional" selected>Operasional</option>
+              <option value="Kantong blu">Kantong blu</option>
+            </select>
+          </div>
+          <div>
+            <label for="pos-budget" class="block text-[11px] font-semibold text-slate-600 mb-1">Anggaran / bln (Rp)</label>
+            <input id="pos-budget" type="number" inputmode="numeric" placeholder="200000" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-900" />
+          </div>
+        </div>
+        <button id="pos-save-btn" type="button" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
+          Simpan Pos
+        </button>
+      </div>
+
+      <!-- Daftar pos aktif & arsip -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wide">Daftar Pos</h3>
+          <button id="pos-toggle-archived" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-800">
+            Tampilkan arsip
+          </button>
+        </div>
+        <div id="pos-list" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pengaturan & Backup/Import JSON -->
+  <div id="modal-settings" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-end justify-center">
+    <div class="w-full max-w-md bg-white rounded-t-3xl p-5 shadow-2xl space-y-3 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Backup &amp; Pengaturan</h2>
+          <p id="settings-profile-subtitle" class="text-xs text-slate-500">Profil aktif: Nasrul</p>
+        </div>
         <button id="close-settings" type="button" class="p-2 rounded-full bg-slate-100 text-slate-600 text-sm font-bold">✕</button>
       </div>
-      <p class="text-xs text-slate-500">Data tersimpan otomatis di browser HP (localStorage). Kamu bisa ekspor atau salin JSON buat cadangan.</p>
+      <p class="text-xs text-slate-500">Setiap profil (Nasrul &amp; Inas) punya data terpisah di browser HP ini. Ekspor/Impor berlaku untuk profil yang sedang aktif.</p>
 
       <button id="btn-export-json" type="button" class="w-full py-3 px-4 rounded-xl bg-slate-900 text-white text-sm font-semibold text-left flex items-center justify-between">
-        <span>Ekspor JSON</span>
+        <span>Ekspor JSON Profil</span>
         <span class="text-xs text-slate-300">Unduh</span>
       </button>
       <button id="btn-copy-json" type="button" class="w-full py-3 px-4 rounded-xl bg-slate-100 text-slate-800 text-sm font-semibold text-left flex items-center justify-between">
-        <span>Salin JSON</span>
+        <span>Salin JSON Profil</span>
         <span class="text-xs text-slate-500">Clipboard</span>
       </button>
+
+      <div class="rounded-xl border border-slate-200 p-3 space-y-2">
+        <label for="import-json-text" class="block text-xs font-semibold text-slate-700">Impor JSON Profil (tempel atau pilih file)</label>
+        <input id="import-json-file" type="file" accept="application/json,.json" class="block w-full text-xs text-slate-500" />
+        <textarea id="import-json-text" rows="3" placeholder='Tempel JSON hasil ekspor di sini...' class="w-full rounded-lg border border-slate-300 p-2 text-xs font-mono"></textarea>
+        <button id="btn-import-json" type="button" class="w-full py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold">
+          Terapkan Impor JSON
+        </button>
+      </div>
+
       <button id="btn-reset-data" type="button" class="w-full py-3 px-4 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-sm font-semibold text-left flex items-center justify-between">
-        <span>Reset Data Awal</span>
-        <span class="text-xs">24 Des 2026</span>
+        <span>Reset Data Awal Profil</span>
+        <span class="text-xs">Konfirmasi</span>
       </button>
     </div>
   </div>
@@ -191,70 +276,99 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'kasku_flexible_v1';
+    const STORAGE_KEY = 'kasku_profiles_v1';
     const BASELINE_SALARY = 4800000;
 
-    // 11 kategori sesuai kebutuhan anggaran bulanan
-    const CATEGORIES = [
-      { key: 'Cicilan', label: 'Cicilan', budget: 800000, fixed: true },
-      { key: 'Kiriman Istri', label: 'Kiriman Istri', budget: 500000, fixed: true },
-      { key: 'Kiriman Orang Tua', label: 'Kiriman Orang Tua', budget: 500000, fixed: true },
-      { key: 'WiFi Rumah', label: 'WiFi Rumah', budget: 200000, fixed: true },
-      { key: 'Listrik 1300VA', label: 'Listrik 1300VA', budget: 300000, fixed: true },
-      { key: 'Makan & Dapur', label: 'Makan & Dapur', budget: 1000000, fixed: false },
-      { key: 'Kebutuhan Harian', label: 'Kebutuhan Harian', budget: 200000, fixed: false },
-      { key: 'BBM & Perawatan Motor', label: 'BBM & Perawatan Motor', budget: 300000, fixed: false },
-      { key: 'Kopi/Jajan/Sosial', label: 'Kopi/Jajan/Sosial', budget: 200000, fixed: false },
-      { key: 'blu - Tabungan Inti', label: 'blu - Tabungan Inti', budget: 400000, fixed: false },
-      { key: 'blu - Tak Terduga', label: 'blu - Tak Terduga', budget: 400000, fixed: false }
-    ];
+    function createNasrulProfile() {
+      const categories = [
+        { id: 'cat-cicilan', name: 'Cicilan', group: 'Kewajiban', budget: 800000, archived: false },
+        { id: 'cat-istri', name: 'Kiriman Istri', group: 'Kewajiban', budget: 500000, archived: false },
+        { id: 'cat-ortu', name: 'Kiriman Orang Tua', group: 'Kewajiban', budget: 500000, archived: false },
+        { id: 'cat-wifi', name: 'WiFi Rumah', group: 'Kewajiban', budget: 200000, archived: false },
+        { id: 'cat-listrik', name: 'Listrik 1300VA', group: 'Kewajiban', budget: 300000, archived: false },
+        { id: 'cat-makan', name: 'Makan & Dapur', group: 'Operasional', budget: 1000000, archived: false },
+        { id: 'cat-harian', name: 'Kebutuhan Harian', group: 'Operasional', budget: 200000, archived: false },
+        { id: 'cat-motor', name: 'BBM & Perawatan Motor', group: 'Operasional', budget: 300000, archived: false },
+        { id: 'cat-kopi', name: 'Kopi/Jajan/Sosial', group: 'Operasional', budget: 200000, archived: false },
+        { id: 'cat-tabungan', name: 'blu - Tabungan Inti', group: 'Kantong blu', budget: 400000, archived: false },
+        { id: 'cat-darurat', name: 'blu - Biaya Tak Terduga', group: 'Kantong blu', budget: 400000, archived: false }
+      ];
 
-    const QUICK_CHIPS = [
-      { label: 'Makan', category: 'Makan & Dapur', source: 'BCA Utama', note: 'Makan harian' },
-      { label: 'Oli / BBM', category: 'BBM & Perawatan Motor', source: 'BCA Utama', note: 'BBM atau servis rutin' },
-      { label: 'Kopi', category: 'Kopi/Jajan/Sosial', source: 'BCA Utama', note: 'Kopi / jajan' },
-      { label: 'Tak Terduga', category: 'blu - Tak Terduga', source: 'blu - Tak Terduga', note: 'Kebutuhan mendadak' },
-      { label: 'Tabungan blu', category: 'blu - Tabungan Inti', source: 'blu - Tabungan Inti', note: 'Setoran tabungan inti' }
-    ];
-
-    // Data awal gajian 24 Desember 2026 (5 kewajiban tetap awal)
-    function createInitialState() {
       return {
+        label: 'Nasrul',
+        baselineSalary: BASELINE_SALARY,
         monthlySalary: BASELINE_SALARY,
         cycleCount: 1,
+        categories,
         transactions: [
-          { id: 'init-1', date: '2026-12-24', category: 'Cicilan', source: 'BCA Utama', amount: 800000, note: 'Cicilan (s.d. Juni 2027)' },
-          { id: 'init-2', date: '2026-12-24', category: 'Kiriman Istri', source: 'BCA Utama', amount: 500000, note: 'Kiriman istri' },
-          { id: 'init-3', date: '2026-12-24', category: 'Kiriman Orang Tua', source: 'BCA Utama', amount: 500000, note: 'Kiriman orang tua' },
-          { id: 'init-4', date: '2026-12-24', category: 'WiFi Rumah', source: 'BCA Utama', amount: 200000, note: 'WiFi rumah' },
-          { id: 'init-5', date: '2026-12-24', category: 'Listrik 1300VA', source: 'BCA Utama', amount: 200000, note: 'Token listrik 1300VA' }
+          { id: 'init-1', date: '2026-12-24', categoryId: 'cat-cicilan', categoryName: 'Cicilan', source: 'BCA Utama', amount: 800000, note: 'Cicilan (s.d. Juni 2027)' },
+          { id: 'init-2', date: '2026-12-24', categoryId: 'cat-istri', categoryName: 'Kiriman Istri', source: 'BCA Utama', amount: 500000, note: 'Kiriman istri' },
+          { id: 'init-3', date: '2026-12-24', categoryId: 'cat-ortu', categoryName: 'Kiriman Orang Tua', source: 'BCA Utama', amount: 500000, note: 'Kiriman orang tua' },
+          { id: 'init-4', date: '2026-12-24', categoryId: 'cat-wifi', categoryName: 'WiFi Rumah', source: 'BCA Utama', amount: 200000, note: 'WiFi rumah' },
+          { id: 'init-5', date: '2026-12-24', categoryId: 'cat-listrik', categoryName: 'Listrik 1300VA', source: 'BCA Utama', amount: 200000, note: 'Token listrik 1300VA' }
         ]
       };
     }
 
-    let state = loadState();
-    let activeTab = 'beranda';
-    let historyFilter = 'ALL';
-    let selectedSource = 'BCA Utama';
-    let pendingConfirmAction = null;
+    function createInasProfile() {
+      return {
+        label: 'Inas',
+        baselineSalary: 2500000,
+        monthlySalary: 2500000,
+        cycleCount: 1,
+        categories: [
+          { id: 'inas-belanja', name: 'Belanja Bulanan', group: 'Operasional', budget: 900000, archived: false },
+          { id: 'inas-perawatan', name: 'Perawatan & Skincare', group: 'Operasional', budget: 400000, archived: false },
+          { id: 'inas-anak', name: 'Keperluan Keluarga', group: 'Kewajiban', budget: 500000, archived: false },
+          { id: 'inas-jajan', name: 'Jajan & Sosial', group: 'Operasional', budget: 300000, archived: false },
+          { id: 'inas-tabungan', name: 'blu - Tabungan Inti', group: 'Kantong blu', budget: 250000, archived: false },
+          { id: 'inas-darurat', name: 'blu - Biaya Tak Terduga', group: 'Kantong blu', budget: 150000, archived: false }
+        ],
+        transactions: []
+      };
+    }
 
-    function loadState() {
+    function createInitialStore() {
+      return {
+        activeProfile: 'nasrul',
+        profiles: {
+          nasrul: createNasrulProfile(),
+          inas: createInasProfile()
+        }
+      };
+    }
+
+    function loadStore() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createInitialState();
+        if (!raw) return createInitialStore();
         const parsed = JSON.parse(raw);
-        if (!parsed || !Array.isArray(parsed.transactions)) return createInitialState();
-        parsed.monthlySalary = Number(parsed.monthlySalary) || BASELINE_SALARY;
-        parsed.cycleCount = Number(parsed.cycleCount) || 1;
+        if (!parsed || !parsed.profiles || !parsed.profiles.nasrul || !parsed.profiles.inas) {
+          return createInitialStore();
+        }
+        if (!['nasrul', 'inas'].includes(parsed.activeProfile)) {
+          parsed.activeProfile = 'nasrul';
+        }
         return parsed;
       } catch (e) {
-        return createInitialState();
+        return createInitialStore();
       }
     }
 
-    function saveState() {
+    let store = loadStore();
+    let activeTab = 'beranda';
+    let historyFilter = 'ALL';
+    let selectedSource = 'BCA Utama';
+    let showArchivedPos = false;
+    let pendingConfirmAction = null;
+
+    function getProfile() {
+      return store.profiles[store.activeProfile];
+    }
+
+    function saveStore() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
       } catch (e) {
         showToast('Gagal menyimpan ke localStorage.');
       }
@@ -281,23 +395,23 @@
       document.getElementById('modal-confirm').classList.remove('hidden');
     }
 
-    // Hitung ringkasan otomatis dari Gaji Bulan Ini + transaksi
-    function computeSummary() {
-      const salary = Number(state.monthlySalary) || 0;
-      const totalCycleSalary = salary * (state.cycleCount || 1);
+    function computeSummary(profile) {
+      const salary = Number(profile.monthlySalary) || 0;
+      const baseline = Number(profile.baselineSalary) || BASELINE_SALARY;
+      const totalCycleSalary = salary * (Number(profile.cycleCount) || 1);
 
       let bcaOut = 0;
       let bluSaving = 0;
       let bluBuffer = 0;
 
-      for (const t of state.transactions) {
+      for (const t of profile.transactions) {
         const amt = Number(t.amount) || 0;
         if (t.source === 'BCA Utama') {
           bcaOut += amt;
         } else if (t.source === 'blu - Tabungan Inti') {
           bluSaving += amt;
           bcaOut += amt;
-        } else if (t.source === 'blu - Tak Terduga') {
+        } else if (t.source === 'blu - Biaya Tak Terduga') {
           bluBuffer += amt;
           bcaOut += amt;
         }
@@ -305,10 +419,11 @@
 
       const bcaBalance = totalCycleSalary - bcaOut;
       const weeklySafe = Math.max(0, Math.round(bcaBalance / 4));
-      const diffVsBaseline = salary - BASELINE_SALARY;
+      const diffVsBaseline = salary - baseline;
 
       return {
         salary,
+        baseline,
         diffVsBaseline,
         bcaBalance,
         bcaOut,
@@ -318,19 +433,19 @@
       };
     }
 
-    function getCategorySpent(key) {
-      return state.transactions
-        .filter((t) => t.category === key)
+    function getCategorySpent(profile, catId) {
+      return profile.transactions
+        .filter((t) => t.categoryId === catId)
         .reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
     }
 
-    function render() {
-      renderNav();
-      const main = document.getElementById('main-content');
-      if (activeTab === 'beranda') main.innerHTML = renderBeranda();
-      else if (activeTab === 'riwayat') main.innerHTML = renderRiwayat();
-      else main.innerHTML = renderProyeksi();
-      bindDynamicEvents();
+    function renderProfileButtons() {
+      document.querySelectorAll('.profile-btn').forEach((btn) => {
+        const active = btn.dataset.profile === store.activeProfile;
+        btn.className = active
+          ? 'profile-btn py-1.5 rounded-xl text-xs font-bold bg-white text-blue-700 shadow-sm transition'
+          : 'profile-btn py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+      });
     }
 
     function renderNav() {
@@ -342,14 +457,27 @@
       });
     }
 
+    function render() {
+      renderProfileButtons();
+      renderNav();
+      const main = document.getElementById('main-content');
+      if (activeTab === 'beranda') main.innerHTML = renderBeranda();
+      else if (activeTab === 'riwayat') main.innerHTML = renderRiwayat();
+      else main.innerHTML = renderProyeksi();
+      bindDynamicEvents();
+    }
+
     function renderBeranda() {
-      const s = computeSummary();
+      const profile = getProfile();
+      const s = computeSummary(profile);
+      const activeCats = profile.categories.filter((c) => !c.archived);
+
       const diffText =
         s.diffVsBaseline === 0
-          ? 'Pas patokan Rp4.800.000'
+          ? `Pas patokan ${formatRp(s.baseline)}`
           : s.diffVsBaseline < 0
-            ? `Potongan ${formatRp(s.diffVsBaseline)} dari patokan`
-            : `Bonus +${formatRp(s.diffVsBaseline)} dari patokan`;
+            ? `Potongan ${formatRp(s.diffVsBaseline)}`
+            : `Bonus +${formatRp(s.diffVsBaseline)}`;
       const diffClass =
         s.diffVsBaseline === 0
           ? 'bg-slate-100 text-slate-600'
@@ -357,28 +485,39 @@
             ? 'bg-rose-50 text-rose-700 border border-rose-200'
             : 'bg-emerald-50 text-emerald-700 border border-emerald-200';
 
-      const posRows = CATEGORIES.map((cat) => {
-        const spent = getCategorySpent(cat.key);
-        const pct = cat.budget > 0 ? Math.min(100, Math.round((spent / cat.budget) * 100)) : 0;
-        const barColor = spent > cat.budget ? 'bg-rose-500' : pct >= 80 ? 'bg-amber-500' : 'bg-blue-600';
-        return `
-          <div class="py-2.5 border-b border-slate-100 last:border-b-0">
-            <div class="flex items-center justify-between text-xs mb-1 gap-2">
-              <span class="font-semibold text-slate-800 truncate">${cat.label}</span>
-              <span class="text-slate-600 shrink-0 tabular-nums">${formatRp(spent)} <span class="text-slate-400">/ ${formatRp(cat.budget)}</span></span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
-              <div class="h-full rounded-full ${barColor} transition-all" style="width:${pct}%"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
+      const posRows = activeCats.length
+        ? activeCats.map((cat) => {
+            const spent = getCategorySpent(profile, cat.id);
+            const sisa = (Number(cat.budget) || 0) - spent;
+            const pct = cat.budget > 0 ? Math.min(100, Math.round((spent / cat.budget) * 100)) : 0;
+            const barColor = spent > cat.budget ? 'bg-rose-500' : pct >= 80 ? 'bg-amber-500' : 'bg-blue-600';
+            const sisaClass = sisa < 0 ? 'text-rose-600 font-bold' : 'text-emerald-700 font-semibold';
+            return `
+              <div class="py-2.5 border-b border-slate-100 last:border-b-0">
+                <div class="flex items-center justify-between text-xs mb-1 gap-2">
+                  <div class="min-w-0 flex items-center gap-1.5">
+                    <span class="font-semibold text-slate-800 truncate">${cat.name}</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 shrink-0">${cat.group}</span>
+                  </div>
+                  <span class="${sisaClass} shrink-0 tabular-nums">Sisa ${formatRp(sisa)}</span>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-500 mb-1 tabular-nums">
+                  <span>Realisasi: ${formatRp(spent)}</span>
+                  <span>Anggaran: ${formatRp(cat.budget)}</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                  <div class="h-full rounded-full ${barColor} transition-all" style="width:${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('')
+        : `<p class="text-xs text-slate-500 py-4 text-center">Belum ada pos aktif. Klik Kelola Pos untuk menambah.</p>`;
 
       return `
-        <!-- Kolom Gaji Bulan Ini yang langsung terlihat & bisa diedit -->
+        <!-- Kolom Gaji Bulan Ini yang fleksibel -->
         <section class="rounded-3xl bg-white border border-slate-200/90 p-4 shadow-sm space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <label for="salary-input" class="text-xs font-bold text-slate-700 uppercase tracking-wide">Gaji Bulan Ini</label>
+            <label for="salary-input" class="text-xs font-bold text-slate-700 uppercase tracking-wide">Gaji Bulan Ini (${profile.label})</label>
             <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${diffClass}">${diffText}</span>
           </div>
           <div class="flex items-center gap-2">
@@ -400,14 +539,14 @@
               4,8 jt
             </button>
           </div>
-          <p class="text-[11px] text-slate-500">Ubah kapan saja kalau ada potongan telat absen atau bonus. Otomatis tersimpan.</p>
+          <p class="text-[11px] text-slate-500">Ubah kapan saja kalau ada potongan telat absen atau bonus. Tersimpan per profil.</p>
         </section>
 
         <!-- Kartu saldo BCA Utama -->
         <section class="rounded-3xl bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-700 text-white p-5 shadow-md">
           <div class="flex items-center justify-between text-xs text-blue-100">
-            <span>Saldo BCA Utama</span>
-            <span class="px-2 py-0.5 rounded-full bg-white/15 font-medium">Siklus #${state.cycleCount}</span>
+            <span>BCA Utama • Operasional</span>
+            <span class="px-2 py-0.5 rounded-full bg-white/15 font-medium">Siklus #${profile.cycleCount}</span>
           </div>
           <p class="text-3xl font-extrabold tracking-tight tabular-nums mt-1.5">${formatRp(s.bcaBalance)}</p>
           <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-xs">
@@ -427,20 +566,29 @@
           <div class="rounded-2xl bg-white border border-slate-200/80 p-3.5 shadow-sm">
             <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">blu • Tabungan Inti</p>
             <p class="text-lg font-extrabold text-emerald-700 tabular-nums mt-1">${formatRp(s.bluSaving)}</p>
-            <p class="text-[11px] text-slate-500 mt-1">Target Rp400 rb/bln</p>
+            <p class="text-[11px] text-slate-500 mt-1">Tercatat di profil ${profile.label}</p>
           </div>
           <div class="rounded-2xl bg-white border border-slate-200/80 p-3.5 shadow-sm">
-            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">blu • Tak Terduga</p>
+            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">blu • Biaya Tak Terduga</p>
             <p class="text-lg font-extrabold text-amber-600 tabular-nums mt-1">${formatRp(s.bluBuffer)}</p>
-            <p class="text-[11px] text-slate-500 mt-1">Target Rp400 rb/bln</p>
+            <p class="text-[11px] text-slate-500 mt-1">Tercatat di profil ${profile.label}</p>
           </div>
         </section>
 
-        <!-- Progres tiap kategori -->
+        <!-- Ringkasan Kategori per Pos (dinamis) -->
         <section class="rounded-3xl bg-white border border-slate-200/80 p-4 shadow-sm">
           <div class="flex items-center justify-between mb-2">
-            <h2 class="text-sm font-bold text-slate-900">Ringkasan Kategori</h2>
-            <span class="text-xs text-slate-500">11 pos</span>
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">Ringkasan Kategori per Pos</h2>
+              <p class="text-[11px] text-slate-500">${activeCats.length} pos aktif • ${profile.label}</p>
+            </div>
+            <button
+              id="btn-open-pos"
+              type="button"
+              class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold transition"
+            >
+              Kelola Pos
+            </button>
           </div>
           <div>${posRows}</div>
         </section>
@@ -448,7 +596,8 @@
     }
 
     function renderRiwayat() {
-      const filters = ['ALL', 'BCA Utama', 'blu - Tak Terduga', 'blu - Tabungan Inti'];
+      const profile = getProfile();
+      const filters = ['ALL', 'BCA Utama', 'blu - Biaya Tak Terduga', 'blu - Tabungan Inti'];
       const chips = filters.map((f) => {
         const active = historyFilter === f;
         return `
@@ -462,24 +611,28 @@
         `;
       }).join('');
 
-      const list = state.transactions.filter((t) => historyFilter === 'ALL' || t.source === historyFilter);
+      const list = profile.transactions.filter((t) => historyFilter === 'ALL' || t.source === historyFilter);
       const items = list.length
-        ? list.map((t) => `
-            <div class="rounded-2xl bg-white border border-slate-200/80 p-3.5 flex items-center justify-between gap-3">
-              <div class="min-w-0">
-                <div class="flex items-center gap-2">
-                  <span class="text-sm font-bold text-slate-900 truncate">${t.category}</span>
-                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">${t.source}</span>
+        ? list.map((t) => {
+            const cat = profile.categories.find((c) => c.id === t.categoryId);
+            const catName = cat ? cat.name : (t.categoryName || 'Pos Terarsip');
+            return `
+              <div class="rounded-2xl bg-white border border-slate-200/80 p-3.5 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm font-bold text-slate-900 truncate">${catName}</span>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">${t.source}</span>
+                  </div>
+                  <p class="text-xs text-slate-500 truncate mt-0.5">${t.date} • ${t.note || 'Tanpa keterangan'}</p>
                 </div>
-                <p class="text-xs text-slate-500 truncate mt-0.5">${t.date} • ${t.note || 'Tanpa catatan'}</p>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-extrabold text-slate-900 tabular-nums">${formatRp(t.amount)}</span>
+                  <button type="button" data-delete-id="${t.id}" aria-label="Hapus" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 text-xs font-bold">✕</button>
+                </div>
               </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <span class="text-sm font-extrabold text-slate-900 tabular-nums">${formatRp(t.amount)}</span>
-                <button type="button" data-delete-id="${t.id}" aria-label="Hapus" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 text-xs font-bold">✕</button>
-              </div>
-            </div>
-          `).join('')
-        : `<div class="rounded-2xl bg-white border border-slate-200/80 p-6 text-center text-xs text-slate-500">Belum ada transaksi di filter ini.</div>`;
+            `;
+          }).join('')
+        : `<div class="rounded-2xl bg-white border border-slate-200/80 p-6 text-center text-xs text-slate-500">Belum ada transaksi untuk profil ${profile.label} di filter ini.</div>`;
 
       return `
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">${chips}</div>
@@ -488,7 +641,8 @@
     }
 
     function renderProyeksi() {
-      const s = computeSummary();
+      const profile = getProfile();
+      const s = computeSummary(profile);
       const months = [
         { label: 'Jan 2027', saving: 400000, buffer: 400000, note: 'Cicilan Rp800 rb masih jalan' },
         { label: 'Feb 2027', saving: 400000, buffer: 400000, note: 'Cicilan Rp800 rb masih jalan' },
@@ -528,7 +682,7 @@
 
       return `
         <section class="rounded-3xl bg-slate-900 text-white p-4">
-          <p class="text-xs text-slate-300">Proyeksi 2027</p>
+          <p class="text-xs text-slate-300">Proyeksi 2027 • ${profile.label}</p>
           <h2 class="text-lg font-extrabold mt-0.5">Tabungan Inti naik Juli 2027</h2>
           <p class="text-xs text-slate-300 mt-1 leading-relaxed">
             Setelah cicilan Juni 2027 lunas, setoran Tabungan Inti naik dari Rp400.000 menjadi <span class="text-emerald-400 font-semibold">Rp1.200.000/bulan</span>, sementara Biaya Tak Terduga tetap Rp400.000/bulan.
@@ -539,25 +693,31 @@
     }
 
     function bindDynamicEvents() {
+      const profile = getProfile();
+
       const salaryInput = document.getElementById('salary-input');
       if (salaryInput) {
         salaryInput.addEventListener('change', () => {
-          const val = Math.max(0, Number(salaryInput.value) || 0);
-          state.monthlySalary = val;
-          saveState();
+          profile.monthlySalary = Math.max(0, Number(salaryInput.value) || 0);
+          saveStore();
           render();
-          showToast('Gaji Bulan Ini diperbarui.');
+          showToast(`Gaji ${profile.label} diperbarui.`);
         });
       }
 
       const resetSalaryBtn = document.getElementById('btn-reset-salary');
       if (resetSalaryBtn) {
         resetSalaryBtn.addEventListener('click', () => {
-          state.monthlySalary = BASELINE_SALARY;
-          saveState();
+          profile.monthlySalary = BASELINE_SALARY;
+          saveStore();
           render();
-          showToast('Gaji dikembalikan ke Rp4.800.000.');
+          showToast('Gaji diset ke Rp4.800.000.');
         });
+      }
+
+      const openPosBtn = document.getElementById('btn-open-pos');
+      if (openPosBtn) {
+        openPosBtn.addEventListener('click', openPosModal);
       }
 
       document.querySelectorAll('.filter-btn').forEach((btn) => {
@@ -570,14 +730,14 @@
       document.querySelectorAll('[data-delete-id]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const id = btn.dataset.deleteId;
-          const trx = state.transactions.find((t) => t.id === id);
+          const trx = profile.transactions.find((t) => t.id === id);
           if (!trx) return;
           openConfirm(
             'Hapus catatan?',
-            `Hapus ${trx.category} (${formatRp(trx.amount)})?`,
+            `Hapus ${trx.categoryName || 'transaksi'} (${formatRp(trx.amount)})?`,
             () => {
-              state.transactions = state.transactions.filter((t) => t.id !== id);
-              saveState();
+              profile.transactions = profile.transactions.filter((t) => t.id !== id);
+              saveStore();
               render();
               showToast('Catatan dihapus.');
             }
@@ -586,26 +746,32 @@
       });
     }
 
-    function initCatatModal() {
+    // --- Bottom Sheet + Catat ---
+    function populateCatatDropdown() {
+      const profile = getProfile();
+      const activeCats = profile.categories.filter((c) => !c.archived);
       const select = document.getElementById('input-kategori');
-      select.innerHTML = CATEGORIES.map((c) => `<option value="${c.key}">${c.label}</option>`).join('');
+      select.innerHTML = activeCats.map((c) => `<option value="${c.id}">${c.name} (${c.group})</option>`).join('');
+
+      document.getElementById('catat-profile-subtitle').textContent = `Profil aktif: ${profile.label}`;
 
       const chipsEl = document.getElementById('quick-chips');
-      chipsEl.innerHTML = QUICK_CHIPS.map((c, idx) => `
-        <button type="button" data-chip="${idx}" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 text-xs font-semibold border border-slate-200 transition">${c.label}</button>
+      const quickCats = activeCats.slice(0, 4);
+      chipsEl.innerHTML = quickCats.map((c) => `
+        <button type="button" data-quick-cat="${c.id}" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 text-xs font-semibold border border-slate-200 transition">${c.name}</button>
       `).join('');
 
-      chipsEl.querySelectorAll('[data-chip]').forEach((btn) => {
+      chipsEl.querySelectorAll('[data-quick-cat]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const chip = QUICK_CHIPS[Number(btn.dataset.chip)];
-          select.value = chip.category;
-          setSelectedSource(chip.source);
-          document.getElementById('input-catatan').value = chip.note;
+          const catId = btn.dataset.quickCat;
+          select.value = catId;
+          const cat = activeCats.find((c) => c.id === catId);
+          if (cat && cat.group === 'Kantong blu') {
+            setSelectedSource(cat.name.toLowerCase().includes('tabungan') ? 'blu - Tabungan Inti' : 'blu - Biaya Tak Terduga');
+          } else {
+            setSelectedSource('BCA Utama');
+          }
         });
-      });
-
-      document.querySelectorAll('.source-btn').forEach((btn) => {
-        btn.addEventListener('click', () => setSelectedSource(btn.dataset.source));
       });
     }
 
@@ -620,7 +786,9 @@
     }
 
     function openCatatModal() {
+      populateCatatDropdown();
       document.getElementById('input-nominal').value = '';
+      document.getElementById('input-tanggal').value = new Date().toISOString().slice(0, 10);
       document.getElementById('input-catatan').value = '';
       setSelectedSource('BCA Utama');
       document.getElementById('modal-catat').classList.remove('hidden');
@@ -631,6 +799,124 @@
       document.getElementById('modal-catat').classList.add('hidden');
     }
 
+    // --- Modal Kelola Pos ---
+    function resetPosForm() {
+      document.getElementById('pos-edit-id').value = '';
+      document.getElementById('pos-name').value = '';
+      document.getElementById('pos-group').value = 'Operasional';
+      document.getElementById('pos-budget').value = '';
+      document.getElementById('pos-form-title').textContent = 'Tambah Pos Baru';
+      document.getElementById('pos-cancel-edit').classList.add('hidden');
+    }
+
+    function renderPosList() {
+      const profile = getProfile();
+      document.getElementById('pos-profile-subtitle').textContent = `Profil: ${profile.label}`;
+      document.getElementById('pos-toggle-archived').textContent = showArchivedPos ? 'Sembunyikan arsip' : 'Tampilkan arsip';
+
+      const list = profile.categories.filter((c) => showArchivedPos || !c.archived);
+      const container = document.getElementById('pos-list');
+
+      container.innerHTML = list.length
+        ? list.map((cat) => {
+            const trxCount = profile.transactions.filter((t) => t.categoryId === cat.id).length;
+            const actionBtn = cat.archived
+              ? `<button type="button" data-unarchive-pos="${cat.id}" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold">Aktifkan</button>`
+              : trxCount > 0
+                ? `<button type="button" data-archive-pos="${cat.id}" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-[11px] font-bold">Arsipkan</button>`
+                : `<button type="button" data-delete-pos="${cat.id}" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-[11px] font-bold">Hapus</button>`;
+
+            return `
+              <div class="rounded-2xl border ${cat.archived ? 'bg-slate-50 border-slate-200 opacity-75' : 'bg-white border-slate-200'} p-3 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-slate-900 truncate">${cat.name}</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">${cat.group}</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500 tabular-nums">Anggaran ${formatRp(cat.budget)} • ${trxCount} transaksi</p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-edit-pos="${cat.id}" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">Edit</button>
+                  ${actionBtn}
+                </div>
+              </div>
+            `;
+          }).join('')
+        : `<p class="text-xs text-slate-500 text-center py-3">Belum ada pos.</p>`;
+
+      container.querySelectorAll('[data-edit-pos]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = profile.categories.find((c) => c.id === btn.dataset.editPos);
+          if (!cat) return;
+          document.getElementById('pos-edit-id').value = cat.id;
+          document.getElementById('pos-name').value = cat.name;
+          document.getElementById('pos-group').value = cat.group;
+          document.getElementById('pos-budget').value = cat.budget;
+          document.getElementById('pos-form-title').textContent = 'Edit Pos';
+          document.getElementById('pos-cancel-edit').classList.remove('hidden');
+        });
+      });
+
+      container.querySelectorAll('[data-archive-pos]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = profile.categories.find((c) => c.id === btn.dataset.archivePos);
+          if (!cat) return;
+          cat.archived = true;
+          saveStore();
+          renderPosList();
+          render();
+          showToast(`Pos "${cat.name}" diarsipkan. Riwayat tetap aman.`);
+        });
+      });
+
+      container.querySelectorAll('[data-unarchive-pos]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = profile.categories.find((c) => c.id === btn.dataset.unarchivePos);
+          if (!cat) return;
+          cat.archived = false;
+          saveStore();
+          renderPosList();
+          render();
+          showToast(`Pos "${cat.name}" diaktifkan kembali.`);
+        });
+      });
+
+      container.querySelectorAll('[data-delete-pos]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = profile.categories.find((c) => c.id === btn.dataset.deletePos);
+          if (!cat) return;
+          openConfirm(
+            'Hapus pos kosong?',
+            `Hapus pos "${cat.name}" secara permanen?`,
+            () => {
+              profile.categories = profile.categories.filter((c) => c.id !== cat.id);
+              saveStore();
+              renderPosList();
+              render();
+              showToast('Pos dihapus.');
+            }
+          );
+        });
+      });
+    }
+
+    function openPosModal() {
+      resetPosForm();
+      renderPosList();
+      document.getElementById('modal-pos').classList.remove('hidden');
+    }
+
+    // --- Event Listeners Utama ---
+    document.querySelectorAll('.profile-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        store.activeProfile = btn.dataset.profile;
+        historyFilter = 'ALL';
+        saveStore();
+        render();
+        showToast(`Beralih ke profil ${getProfile().label}.`);
+      });
+    });
+
     document.querySelectorAll('.nav-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         activeTab = btn.dataset.tab;
@@ -640,58 +926,120 @@
 
     document.getElementById('fab-add').addEventListener('click', openCatatModal);
     document.getElementById('close-catat').addEventListener('click', closeCatatModal);
+    document.querySelectorAll('.source-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setSelectedSource(btn.dataset.source));
+    });
 
     document.getElementById('submit-catat').addEventListener('click', () => {
-      const category = document.getElementById('input-kategori').value;
+      const profile = getProfile();
+      const catId = document.getElementById('input-kategori').value;
       const amount = Number(document.getElementById('input-nominal').value);
+      const date = document.getElementById('input-tanggal').value || new Date().toISOString().slice(0, 10);
       const note = document.getElementById('input-catatan').value.trim();
+      const cat = profile.categories.find((c) => c.id === catId);
 
+      if (!catId) {
+        showToast('Pilih kategori dulu ya.');
+        return;
+      }
       if (!amount || amount <= 0) {
         showToast('Isi nominalnya dulu ya.');
         return;
       }
 
-      state.transactions.unshift({
+      profile.transactions.unshift({
         id: 'trx-' + Date.now(),
-        date: new Date().toISOString().slice(0, 10),
-        category,
+        date,
+        categoryId: catId,
+        categoryName: cat ? cat.name : 'Pos',
         source: selectedSource,
         amount,
         note
       });
 
-      saveState();
+      saveStore();
       closeCatatModal();
       render();
       showToast('Catatan tersimpan.');
     });
 
+    document.getElementById('close-pos').addEventListener('click', () => document.getElementById('modal-pos').classList.add('hidden'));
+    document.getElementById('pos-cancel-edit').addEventListener('click', resetPosForm);
+    document.getElementById('pos-toggle-archived').addEventListener('click', () => {
+      showArchivedPos = !showArchivedPos;
+      renderPosList();
+    });
+
+    document.getElementById('pos-save-btn').addEventListener('click', () => {
+      const profile = getProfile();
+      const editId = document.getElementById('pos-edit-id').value;
+      const name = document.getElementById('pos-name').value.trim();
+      const group = document.getElementById('pos-group').value;
+      const budget = Math.max(0, Number(document.getElementById('pos-budget').value) || 0);
+
+      if (!name) {
+        showToast('Nama pos tidak boleh kosong.');
+        return;
+      }
+
+      if (editId) {
+        const cat = profile.categories.find((c) => c.id === editId);
+        if (cat) {
+          cat.name = name;
+          cat.group = group;
+          cat.budget = budget;
+        }
+        showToast('Pos diperbarui.');
+      } else {
+        profile.categories.push({
+          id: 'cat-' + Date.now(),
+          name,
+          group,
+          budget,
+          archived: false
+        });
+        showToast('Pos baru ditambahkan.');
+      }
+
+      saveStore();
+      resetPosForm();
+      renderPosList();
+      render();
+    });
+
     document.getElementById('btn-gajian').addEventListener('click', () => {
+      const profile = getProfile();
       openConfirm(
         'Tambah siklus gajian baru?',
-        `Siklus gaji akan bertambah 1 dengan nominal Gaji Bulan Ini (${formatRp(state.monthlySalary)}).`,
+        `Siklus gaji ${profile.label} akan bertambah 1 dengan nominal Gaji Bulan Ini (${formatRp(profile.monthlySalary)}).`,
         () => {
-          state.cycleCount += 1;
-          saveState();
+          profile.cycleCount += 1;
+          saveStore();
           render();
           showToast('Siklus gajian ditambah.');
         }
       );
     });
 
-    document.getElementById('btn-settings').addEventListener('click', () => document.getElementById('modal-settings').classList.remove('hidden'));
+    document.getElementById('btn-settings').addEventListener('click', () => {
+      document.getElementById('settings-profile-subtitle').textContent = `Profil aktif: ${getProfile().label}`;
+      document.getElementById('import-json-text').value = '';
+      document.getElementById('modal-settings').classList.remove('hidden');
+    });
     document.getElementById('close-settings').addEventListener('click', () => document.getElementById('modal-settings').classList.add('hidden'));
 
     document.getElementById('btn-export-json').addEventListener('click', () => {
       try {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const profile = getProfile();
+        const payload = JSON.stringify({ profileKey: store.activeProfile, data: profile }, null, 2);
+        const blob = new Blob([payload], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `kasku-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.download = `kasku-${store.activeProfile}-${new Date().toISOString().slice(0, 10)}.json`;
         a.click();
         URL.revokeObjectURL(url);
-        showToast('JSON berhasil diunduh.');
+        showToast(`JSON ${profile.label} berhasil diunduh.`);
       } catch (e) {
         showToast('Gagal ekspor JSON.');
       }
@@ -699,28 +1047,75 @@
 
     document.getElementById('btn-copy-json').addEventListener('click', () => {
       try {
+        const profile = getProfile();
+        const payload = JSON.stringify({ profileKey: store.activeProfile, data: profile }, null, 2);
         const ta = document.createElement('textarea');
-        ta.value = JSON.stringify(state, null, 2);
+        ta.value = payload;
         document.body.appendChild(ta);
         ta.select();
         document.execCommand('copy');
         document.body.removeChild(ta);
-        showToast('JSON disalin ke clipboard.');
+        showToast(`JSON ${profile.label} disalin.`);
       } catch (e) {
         showToast('Gagal menyalin JSON.');
       }
     });
 
+    document.getElementById('import-json-file').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('import-json-text').value = String(reader.result || '');
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('btn-import-json').addEventListener('click', () => {
+      const raw = document.getElementById('import-json-text').value.trim();
+      if (!raw) {
+        showToast('Tempel atau pilih file JSON dulu.');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        const importedProfile = parsed.data && Array.isArray(parsed.data.categories) ? parsed.data : parsed;
+        if (!importedProfile || !Array.isArray(importedProfile.categories) || !Array.isArray(importedProfile.transactions)) {
+          showToast('Format JSON tidak sesuai.');
+          return;
+        }
+        const label = getProfile().label;
+        store.profiles[store.activeProfile] = {
+          label,
+          baselineSalary: Number(importedProfile.baselineSalary) || BASELINE_SALARY,
+          monthlySalary: Number(importedProfile.monthlySalary) || BASELINE_SALARY,
+          cycleCount: Number(importedProfile.cycleCount) || 1,
+          categories: importedProfile.categories,
+          transactions: importedProfile.transactions
+        };
+        saveStore();
+        document.getElementById('modal-settings').classList.add('hidden');
+        render();
+        showToast(`Data profil ${label} berhasil diimpor.`);
+      } catch (e) {
+        showToast('JSON tidak valid.');
+      }
+    });
+
     document.getElementById('btn-reset-data').addEventListener('click', () => {
+      const key = store.activeProfile;
+      const label = getProfile().label;
       document.getElementById('modal-settings').classList.add('hidden');
       openConfirm(
-        'Reset ke Data Awal?',
-        'Semua catatan tambahan akan dihapus dan kembali ke kondisi 24 Desember 2026 (5 kewajiban tetap, gaji Rp4.800.000).',
+        `Reset Data Awal ${label}?`,
+        key === 'nasrul'
+          ? 'Data Nasrul akan kembali ke 24 Des 2026 (5 kewajiban tetap, gaji Rp4.800.000).'
+          : 'Data pos dan transaksi Inas akan direset ke template awal.',
         () => {
-          state = createInitialState();
-          saveState();
+          store.profiles[key] = key === 'nasrul' ? createNasrulProfile() : createInasProfile();
+          saveStore();
           render();
-          showToast('Data dikembalikan ke awal.');
+          showToast(`Data ${label} direset.`);
         }
       );
     });
@@ -736,7 +1131,6 @@
       if (typeof fn === 'function') fn();
     });
 
-    initCatatModal();
     render();
   </script>
 </body>
